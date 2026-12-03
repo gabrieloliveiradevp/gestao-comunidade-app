@@ -1,50 +1,100 @@
-# Welcome to your Expo app 👋
+# Gestão de Comunidade App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicação multiplataforma (Web e Mobile) desenvolvida para centralizar a comunicação, organização de escalas de trabalho, calendário de eventos, quadro de avisos e perguntas frequentes (FAQ) da comunidade Vale do Amanhecer de Grajaú-MA.
 
-## Get started
+> **Projeto Acadêmico** — Desenvolvido como trabalho prático de desenvolvimento de sistemas, aplicando todo conhecimento adquirido em sala de Aula via AVA.
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## Objetivos do Sistema
 
-2. Start the app
+**Centralização de Informações:** Reunir em uma única interface responsiva as informações essenciais para os membros e colaboradores (escalas, eventos, avisos e dúvidas frequentes).
+**Gestão Dinâmica (CRUD):** Permitir a leitura em tempo real e o gerenciamento de registros diretamente integrados ao banco de dados.
+**Multiplataforma:** Garantir compatibilidade nativa para Android, iOS e navegadores Web a partir de uma única base de código.
 
-   ```bash
-   npx expo start
-   ```
+---
 
-In the output, you'll find options to open the app in a
+## Tecnológica
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+* **Linguagem:** TypeScript
+* **Framework Front-end / Mobile:** React Native com Expo (Expo Router para roteamento baseado em arquivos)
+* **Backend as a Service (BaaS) & Banco de Dados:** Supabase (PostgreSQL)
+* **Ambiente de Desenvolvimento Local:** Docker / Docker Compose (instância local do Supabase)
+* **Controle de Versão:** Git e GitHub
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
+## COMO EXECUTAR PROJETO LOCALMENTE NA SUA MÁQUINA
 
-When you're ready, run:
+Pré-requisitos
+Node.js (v18 ou superior)
 
-```bash
-npm run reset-project
-```
+Gerenciador de pacotes npm ou yarn
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Docker e Supabase CLI (caso execute o banco localmente) ou um projeto ativo no Supabase Cloud
 
-## Learn more
+Passo a passo
 
-To learn more about developing your project with Expo, look at the following resources:
+Clone o repositório:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Bash
+git clone [https://github.com/gabrieloliveiradevp/gestao-comunidade-app.git](https://github.com/gabrieloliveiradevp/gestao-comunidade-app.git)
+cd gestao-comunidade-app
 
-## Join the community
+Instale as dependências:
 
-Join our community of developers creating universal apps.
+Bash
+npm install
+Configure a conexão com o Supabase:
+Verifique o arquivo src/services/supabase.ts e certifique-se de que a SUPABASE_URL e a SUPABASE_ANON_KEY apontam para a sua instância ativa (local via Docker ou nuvem).
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Inicie o servidor de desenvolvimento:
+
+Bash
+npx expo start
+Pressione w no terminal para abrir a versão Web no navegador.
+
+
+Escaneie o QR Code com o aplicativo Expo Go para testar em dispositivo Android/iOS
+
+
+
+## ORGANIZAÇÃO DO PROJETO
+
+```text
+├── app/                  # Telas e rotas da aplicação (Expo Router)
+│   └── (tabs)/           # Navegação principal por abas (Escalas, Eventos, Avisos, FAQ, etc.)
+├── src/
+│   ├── services/         # Configuração e cliente de conexão com o Supabase
+│   └── types/            # Interfaces e tipagens TypeScript das entidades do sistema
+├── assets/               # Imagens, ícones e recursos estáticos
+├── supabase/             # Configurações e migrações do ambiente Supabase
+├── app.json              # Configurações do Expo
+├── package.json          # Dependências e scripts do projeto
+└── tsconfig.json         # Configurações do compilador TypeScript
+
+
+
+Arquitetura de Dados e Segurança
+
+A persistência é estruturada sobre PostgreSQL via Supabase, organizada nas seguintes entidades principais:
+
+escala: Gerenciamento de funções, datas e observações das escalas de trabalho.
+
+eventos: Programação de atividades com título, descrição, data de início e local.
+
+avisos: Comunicados gerais direcionados aos membros.
+
+faq: Base de conhecimento com perguntas e respostas expansíveis.
+
+Segurança e Controle de Acesso
+
+Row Level Security (RLS): Políticas configuradas no PostgreSQL para controlar permissões de leitura (SELECT), inserção (INSERT) e exclusão (DELETE) por tabela.
+
+
+Autor
+Gabriel Oliveira
+
+Estudante de Análise e Desenvolvimento de Sistemas
+
+GitHub: @gabrieloliveiradevp
