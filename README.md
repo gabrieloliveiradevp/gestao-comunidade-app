@@ -37,21 +37,23 @@ Passo a passo
 
 Clone o repositório:
 
-Bash
+```bash
 git clone [https://github.com/gabrieloliveiradevp/gestao-comunidade-app.git](https://github.com/gabrieloliveiradevp/gestao-comunidade-app.git)
 cd gestao-comunidade-app
-
+```
 Instale as dependências:
 
-Bash
+```bash
 npm install
+```
 Configure a conexão com o Supabase:
 Verifique o arquivo src/services/supabase.ts e certifique-se de que a SUPABASE_URL e a SUPABASE_ANON_KEY apontam para a sua instância ativa (local via Docker ou nuvem).
 
 Inicie o servidor de desenvolvimento:
 
-Bash
+```bash
 npx expo start
+```
 Pressione w no terminal para abrir a versão Web no navegador.
 
 
